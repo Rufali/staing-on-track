@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психологическая клиника "Оставаясь на пути"</title>
+    <!-- Подключение шрифтов и стилей -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Навигационное меню */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #fff;
+            color: #667eea;
+        }
+
+        /* Главный баннер */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Карточки специалистов */
+        .specialists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .specialist-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .specialist-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .specialist-img {
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 5rem;
+        }
+
+        .specialist-info {
+            padding: 25px;
+        }
+
+        .specialist-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .specialist-info .position {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .specialist-info p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Блог/статьи */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .blog-img {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .blog-content {
+            padding: 25px;
+        }
+
+        .blog-content h3 {
+            margin-bottom: 15px;
+        }
+
+        .blog-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn-read {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-read:hover {
+            gap: 10px;
+        }
+
+        /* Тесты */
+        .tests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .test-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .test-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .test-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 2rem;
+        }
+
+        .test-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .test-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Модальное окно авторизации */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .modal .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .modal-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Запись на прием */
+        .appointment-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .appointment-form select,
+        .appointment-form input[type="date"],
+        .appointment-form input[type="time"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Футер */
+        footer {
+            background: #2c3e50;
+            color: #fff;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .footer-section i {
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .social-links a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта с навигацией -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23667eea'/%3E%3Cpath d='M30 40 L50 25 L70 40 L70 65 L50 80 L30 65 Z' fill='%23fff' opacity='0.9'/%3E%3Ctext x='50' y='70' font-size='25' text-anchor='middle' fill='%23fff' font-family='Arial'%3E❤️%3C/text%3E%3C/svg%3E" alt="Логотип клиники Оставаясь на пути">
+                <h1>Оставаясь на пути</h1>
+            </div>
+            <nav>
+                <a href="#home">Главная</a>
+                <a href="#about">О нас</a>
+                <a href="#specialists">Специалисты</a>
+                <a href="#tests">Тесты</a>
+                <a href="#blog">Блог</a>
+                <a href="#appointment">Запись</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" onclick="openModal('login')">Войти</button>
+                <button class="btn btn-primary" onclick="openModal('register')">Регистрация</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главная страница (Hero секция) -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Оставаясь на пути к себе</h2>
+            <p>Мы поможем вам разобраться в себе и своём психологическом здоровье. Профессиональная поддержка на пути к внутренней гармонии.</p>
+            <div>
+                <button class="btn btn-primary" onclick="openModal('appointment')" style="margin-right: 15px;">Записаться на прием</button>
+                <button class="btn btn-secondary" onclick="openModal('register')">Пройти тест</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Инфо-блок с краткой информацией -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>О клинике</h2>
+                <p>Ваш путь к психологическому здоровью начинается здесь</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-heart" style="font-size: 3rem; color: #667eea; margin-bottom: 20px;"></i>
+                    <h3>Забота о вас</h3>
+                    <p>Индивидуальный подход к каждому пациенту и бережное отношение к вашим чувствам</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-users" style="font-size: 3rem; color: #667eea; margin-bottom: 20px;"></i>
+                    <h3>Опытные специалисты</h3>
+                    <p>Команда профессиональных психологов с многолетним опытом работы</p>
+                </div>
+                <div style="text-align: center; padding: 30px;">
+                    <i class="fas fa-shield-alt" style="font-size: 3rem; color: #667eea; margin-bottom: 20px;"></i>
+                    <h3>Конфиденциальность</h3>
+                    <p>Гарантируем полную безопасность ваших личных данных</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок со специалистами -->
+    <section id="specialists">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши специалисты</h2>
+                <p>Профессионалы, которым можно доверять</p>
+            </div>
+            <div class="specialists-grid">
+                <div class="specialist-card">
+                    <div class="specialist-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Анна Смирнова</h3>
+                        <div class="position">Клинический психолог</div>
+                        <p>Специализируется на работе с тревожными расстройствами и депрессией. Опыт работы 12 лет.</p>
+                        <button class="btn btn-primary" onclick="openModal('appointment')">Записаться</button>
+                    </div>
+                </div>
+                <div class="specialist-card">
+                    <div class="specialist-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Михаил Волков</h3>
+                        <div class="position">Психотерапевт</div>
+                        <p>Эксперт в области семейной психологии и кризисных состояний. Проводит индивидуальные и семейные консультации.</p>
+                        <button class="btn btn-primary" onclick="openModal('appointment')">Записаться</button>
+                    </div>
+                </div>
+                <div class="specialist-card">
+                    <div class="specialist-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="specialist-info">
+                        <h3>Елена Лебедева</h3>
+                        <div class="position">Детский психолог</div>
+                        <p>Работает с детьми и подростками, помогает в решении школьных и семейных конфликтов.</p>
+                        <button class="btn btn-primary" onclick="openModal('appointment')">Записаться</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Интерактивные тесты -->
+    <section id="tests">
+        <div class="container">
+            <div class="section-title">
+                <h2>Психологические тесты</h2>
+                <p>Узнайте больше о своем эмоциональном состоянии</p>
+            </div>
+            <div class="tests-grid">
+                <div class="test-card">
+                    <div class="test-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <h3>Шкала депрессии Бека</h3>
+                    <p>Позволяет выявить наличие и степень выраженности депрессивных симптомов</p>
+                    <button class="btn btn-primary" onclick="simulateTest('Шкала депрессии Бека')">Пройти тест</button>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Тест на тревожность</h3>
+                    <p>Оценка уровня ситуативной и личностной тревожности</p>
+                    <button class="btn btn-primary" onclick="simulateTest('Тест на тревожность')">Пройти тест</button>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Оценка стрессоустойчивости</h3>
+                    <p>Определите, насколько вы устойчивы к стрессовым ситуациям</p>
+                    <button class="btn btn-primary" onclick="simulateTest('Оценка стрессоустойчивости')">Пройти тест</button>
+                </div>
+                <div class="test-card">
+                    <div class="test-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Тест на выгорание</h3>
+                    <p>Диагностика профессионального и эмоционального выгорания</p>
+                    <button class="btn btn-primary" onclick="simulateTest('Тест на выгорание')">Пройти тест</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Информационные статьи -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-title">
+                <h2>Полезные статьи</h2>
+                <p>Советы психологов и рекомендации по улучшению качества жизни</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 3rem;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="blog-content">
+                        <h3>Как справиться с тревогой</h3>
+                        <p>Простые и эффективные техники для снижения уровня тревожности в повседневной жизни</p>
+                        <a href="javascript:void(0)" class="btn-read" onclick="alert('Демо-версия: полная статья откроется здесь')">Читать статью <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 3rem;">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="blog-content">
+                        <h3>Отношения с собой</h3>
+                        <p>Почему важно принимать себя и как это влияет на качество жизни</p>
+                        <a href="javascript:void(0)" class="btn-read" onclick="alert('Демо-версия: полная статья откроется здесь')">Читать статью <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 3rem;">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <div class="blog-content">
+                        <h3>Здоровый сон и психика</h3>
+                        <p>Взаимосвязь качества сна и психологического состояния человека</p>
+                        <a href="javascript:void(0)" class="btn-read" onclick="alert('Демо-версия: полная статья откроется здесь')">Читать статью <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма записи на прием -->
+    <section id="appointment">
+        <div class="container">
+            <div class="section-title">
+                <h2>Запись на прием</h2>
+                <p>Выберите удобное время и специалиста</p>
+            </div>
+            <div class="appointment-form">
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="specialist">Выберите специалиста</label>
+                        <select id="specialist" required>
+                            <option value="">-- Выберите специалиста --</option>
+                            <option value="1">Анна Смирнова - Клинический психолог</option>
+                            <option value="2">Михаил Волков - Психотерапевт</option>
+                            <option value="3">Елена Лебедева - Детский психолог</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">Выберите дату</label>
+                        <input type="date" id="appointmentDate" required min="2026-03-01" max="2026-12-31">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime">Выберите время</label>
+                        <select id="appointmentTime" required>
+                            <option value="">-- Выберите время --</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientName">Ваше имя</label>
+                        <input type="text" id="patientName" required placeholder="Введите ваше имя">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Телефон</label>
+                        <input type="tel" id="patientPhone" required placeholder="+7 (999) 123-45-67">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Записаться на прием</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <div class="section-title">
+                <h2>Контакты</h2>
+                <p>Свяжитесь с нами любым удобным способом</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+                <div>
+                    <h3><i class="fas fa-map-marker-alt" style="color: #667eea;"></i> Адрес</h3>
+                    <p>г. Санкт-Петербург, пр-т. Энгельса, д. 129к4<br>Общежитие №16, офис 11</p>
+                    
+                    <h3 style="margin-top: 30px;"><i class="fas fa-phone" style="color: #667eea;"></i> Телефон</h3>
+                    <p>+7 (921) 013-38-65</p>
+                    
+                    <h3 style="margin-top: 30px;"><i class="fas fa-envelope" style="color: #667eea;"></i> Email</h3>
+                    <p>lera.gavrilova.00@internet.ru</p>
+                    
+                    <h3 style="margin-top: 30px;"><i class="fas fa-clock" style="color: #667eea;"></i> Режим работы</h3>
+                    <p>Пн-Пт: 9:00 - 21:00<br>Сб: 10:00 - 18:00<br>Вс: выходной</p>
+                </div>
+                <div>
+                    <div style="background: #e0e0e0; height: 300px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <i class="fas fa-map" style="font-size: 3rem; margin-right: 10px;"></i>
+                        <span>Карта проезда</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О клинике</h3>
+                    <p>Психологическая клиника "Оставаясь на пути" помогает людям обрести гармонию и справиться с жизненными трудностями с 2015 года.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <p><a href="#home">Главная</a></p>
+                    <p><a href="#specialists">Специалисты</a></p>
+                    <p><a href="#tests">Тесты</a></p>
+                    <p><a href="#blog">Блог</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@stayonpath.ru</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Мы в Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" aria-label="Мы в WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" aria-label="Мы в VK"><i class="fab fa-vk"></i></a>
+                        <a href="#" aria-label="Мы в Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Психологическая клиника "Оставаясь на пути". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно авторизации/регистрации -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Вход</h2>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group" id="nameField" style="display: none;">
+                    <label for="regName">Имя</label>
+                    <input type="text" id="regName" placeholder="Введите ваше имя">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="Введите email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" required placeholder="Введите пароль">
+                </div>
+                <div class="form-group" id="confirmField" style="display: none;">
+                    <label for="confirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="confirmPassword" placeholder="Повторите пароль">
+                </div>
+                <button type="submit" class="btn btn-primary" id="modalSubmitBtn">Войти</button>
+            </form>
+            <div class="modal-footer">
+                <span id="modalFooterText">Нет аккаунта?</span> 
+                <a href="#" id="modalSwitchLink" onclick="toggleModalMode(event)">Зарегистрироваться</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно результатов теста -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeResultModal()">&times;</span>
+            <h2>Результаты теста</h2>
+            <div id="testResultContent" style="text-align: center; padding: 20px;">
+                <i class="fas fa-chart-line" style="font-size: 4rem; color: #667eea; margin-bottom: 20px;"></i>
+                <p id="testResultText">Здесь будут отображаться результаты теста</p>
+                <button class="btn btn-primary" onclick="closeResultModal()" style="margin-top: 20px;">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Состояние модального окна
+        let modalMode = 'login';
+
+        // Функции для работы с модальными окнами
+        function openModal(type) {
+            const modal = document.getElementById('authModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const nameField = document.getElementById('nameField');
+            const confirmField = document.getElementById('confirmField');
+            const submitBtn = document.getElementById('modalSubmitBtn');
+            const footerText = document.getElementById('modalFooterText');
+            const switchLink = document.getElementById('modalSwitchLink');
+            
+            if (type === 'login') {
+                modalTitle.textContent = 'Вход';
+                nameField.style.display = 'none';
+                confirmField.style.display = 'none';
+                submitBtn.textContent = 'Войти';
+                footerText.textContent = 'Нет аккаунта?';
+                switchLink.textContent = 'Зарегистрироваться';
+                modalMode = 'login';
+            } else if (type === 'register') {
+                modalTitle.textContent = 'Регистрация';
+                nameField.style.display = 'block';
+                confirmField.style.display = 'block';
+                submitBtn.textContent = 'Зарегистрироваться';
+                footerText.textContent = 'Уже есть аккаунт?';
+                switchLink.textContent = 'Войти';
+                modalMode = 'register';
+            } else if (type === 'appointment') {
+                closeModal();
+                document.getElementById('appointment').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function toggleModalMode(event) {
+            event.preventDefault();
+            if (modalMode === 'login') {
+                openModal('register');
+            } else {
+                openModal('login');
+            }
+        }
+
+        // Обработка формы авторизации
+        function handleAuth(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (modalMode === 'register') {
+                const name = document.getElementById('regName').value;
+                const confirmPass = document.getElementById('confirmPassword').value;
+                
+                if (!name) {
+                    alert('Пожалуйста, введите имя');
+                    return;
+                }
+                
+                if (password !== confirmPass) {
+                    alert('Пароли не совпадают!');
+                    return;
+                }
+                if (password.length < 6) {
+                    alert('Пароль должен быть не менее 6 символов');
+                    return;
+                }
+                alert(`Регистрация успешна! Добро пожаловать, ${name}`);
+            } else {
+                if (!email || !password) {
+                    alert('Пожалуйста, заполните все поля');
+                    return;
+                }
+                alert(`Вход выполнен! Добро пожаловать, ${email}`);
+            }
+            
+            closeModal();
+        }
+
+        // Функции для модального окна результатов
+        function openResultModal(resultText) {
+            const modal = document.getElementById('resultModal');
+            const resultElement = document.getElementById('testResultText');
+            if (resultText) {
+                resultElement.textContent = resultText;
+            }
+            modal.classList.add('active');
+        }
+
+        function closeResultModal() {
+            document.getElementById('resultModal').classList.remove('active');
+        }
+
+        // Имитация прохождения тестов
+        function simulateTest(testName) {
+            const results = [
+                'Ваш результат: 15 баллов. Умеренный уровень тревожности. Рекомендуем консультацию специалиста.',
+                'Ваш результат: 8 баллов. Низкий уровень депрессии. Вы в порядке, но следите за своим состоянием.',
+                'Ваш результат: 22 балла. Высокий уровень стресса. Рекомендуем записаться на прием.',
+                'Ваш результат: 12 баллов. Начальная стадия выгорания. Рекомендуем отдых и консультацию.'
+            ];
+            const randomResult = results[Math.floor(Math.random() * results.length)];
+            const resultMessage = `Тест "${testName}": ${randomResult}`;
+            openResultModal(resultMessage);
+        }
+
+        // Обработка формы записи на прием
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const specialistSelect = document.getElementById('specialist');
+            const specialist = specialistSelect.options[specialistSelect.selectedIndex]?.text || 'специалисту';
+            const date = document.getElementById('appointmentDate').value;
+            const time = document.getElementById('appointmentTime').value;
+            const name = document.getElementById('patientName').value;
+            
+            if (!date || !time || !name) {
+                alert('Пожалуйста, заполните все поля');
+                return;
+            }
+            
+            alert(`${name}, вы записаны к ${specialist} на ${date} в ${time}. Мы отправили подтверждение на ваш телефон.`);
+            this.reset();
+        });
+
+        // Плавная прокрутка к якорям
+        document.querySelectorAll('nav a, .footer-section a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const authModal = document.getElementById('authModal');
+            const resultModal = document.getElementById('resultModal');
+            
+            if (event.target === authModal) {
+                closeModal();
+            }
+            if (event.target === resultModal) {
+                closeResultModal();
+            }
+        }
+
+        // Установка минимальной даты в форму записи
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('appointmentDate');
+            if (dateInput) {
+                dateInput.min = today;
+            }
+        });
+    </script>
+</body>
+</html>
